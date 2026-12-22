@@ -2,6 +2,7 @@ program main
     use, intrinsic :: iso_fortran_env, only: real64
     implicit none
     
+    ! 定数
     integer, parameter :: dp = real64
     real(dp), parameter :: PI = 4.0_dp * atan(1.0_dp)
 
@@ -11,35 +12,22 @@ program main
 
     ! 変数
     real(dp) :: u
-    integer :: i,j,idx
+    integer :: i,j,idx,nseed
     real(dp),allocatable :: traits(:),population(:),competition(:,:),K_values(:),mutation_prob(:,:)
+    integer,allocatable :: seed_array(:)
+    character(len=50) :: filename
 
+    ! namelist
     namelist /params/ xmin,xmax,r,k0,sigma_k,Meshnum,mutation_interval,population_normalizing_factor, &
-    max_iteration,sigma_mutation,sigma_initial,initial_x,outputinterval,seed
+    max_iteration,sigma_mutation,sigma_initial,initial_x,outputinterval,seed,sigma_c,filename
+    read(*,nml=params)
 
-    call random_seed(seed)
-
-    !=======================================
-    ! xmin = -2.0_dp
-    ! xmax = 2.0_dp
-    ! r = 1.0_dp
-    ! k0 = 1.0_dp
-    ! sigma_k = 1.0_dp
-    ! Meshnum = 1000
-    ! mutation_interval = 500
-    ! population_normalizing_factor = 10000 !population=1として計算しているが、実際にはpopulation_normalizing_factorだけの個体数がいると考える。
-    ! max_iteration = 500000
-    ! sigma_mutation=0.03_dp
-    ! sigma_initial = 0.03_dp
-    ! initial_x = -0.8_dp
-    ! outputinterval = 100
+    ! 諸々の初期設定
+    call random_seed(size=nseed)
+    allocate(seed_array(nseed))
+    seed_array = seed + [(i, i=1, nseed)]
+    call random_seed(put=seed_array) !乱数生成期の準備
     mutation_event_prob = 1.0_dp/real(mutation_interval,dp)
-    ! !=======================================
-
-    ! !=======================================
-    ! sigma_c = 0.7_dp
-    !=======================================
-
     allocate(traits(Meshnum),population(Meshnum))
     do i = 1,Meshnum
         traits(i) = xmin + (xmax-xmin)/real(Meshnum,dp)*(real(i,dp)-0.5_dp)
@@ -60,9 +48,8 @@ program main
         K_values(j) = K(traits(j))
     end do
 
-    ! mainループ !
-    write(filename, '("./data/points_N", i0,"p",i0, ".dat")') N,p
-    open(newunit=unitnum,file="./data/population_sigma_c=1p0.dat",status="replace",action="write")
+    ! mainループ 
+    open(newunit=unitnum,file=filename,status="replace",action="write")
     write(unitnum,*) "i",traits
     write(unitnum,*) 0,population
     do i = 1,max_iteration
@@ -84,7 +71,6 @@ program main
 
     end do
     close(unitnum)
-
 
 
     stop
@@ -147,6 +133,7 @@ program main
         end do
 
         mutation_mass = 1.0_dp/real(population_normalizing_factor,dp)
+        if (population(parent_id) < mutation_mass) return
         population(parent_id) = population(parent_id) - mutation_mass
         population(mutant_id) = population(mutant_id) + mutation_mass
 
