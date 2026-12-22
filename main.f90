@@ -43,12 +43,17 @@ program main
     do j = 1,Meshnum
         do i = 1,Meshnum
             competition(i,j) = C(traits(i),traits(j))
-            mutation_prob(i,j) = Normal(traits(i)-traits(j),0.0_dp,sigma_mutation)
+            if (abs(traits(i)-traits(j)) <= 3.0_dp*sigma_mutation) then
+                mutation_prob(i,j) = Normal(traits(i)-traits(j),0.0_dp,sigma_mutation) !規格化はしない（抽選の時に勝手に規格化されるので。）
+            else
+                mutation_prob(i,j) = 0.0_dp
+            end if
         end do
         K_values(j) = K(traits(j))
     end do
 
     ! mainループ 
+    write(*,'("sigma_c=",f0.4)') sigma_c
     open(newunit=unitnum,file=filename,status="replace",action="write")
     write(unitnum,*) "i",traits
     write(unitnum,*) 0,population
@@ -65,8 +70,10 @@ program main
         
         ! 出力
         if (modulo(i,outputinterval)==0) then
-            write(*,*) i, "/" ,max_iteration
             write(unitnum,*) i,population
+        end if
+        if (mod(i,max_iteration/10) == 0) then
+            write(*, '(i3, "% completed")') i*100/max_iteration
         end if
 
     end do
@@ -96,9 +103,18 @@ program main
 
     subroutine update_population(population)
         real(dp), intent(inout) :: population(Meshnum)
-        real(dp) :: d_population(Meshnum)
-        d_population = r*population*(1.0_dp-matmul(competition,population)/K_values)
-        population = population + d_population
+        real(dp) :: competition_load(Meshnum)
+        integer :: k
+
+        ! 個体数が0でないところだけ競争の影響を考えればいい（計算量削減）
+        competition_load = 0.0_dp
+        do k = 1,Meshnum
+            if (population(k) == 0.0_dp) cycle
+            competition_load = competition_load + competition(:,k)*population(k)
+        end do
+        ! 更新
+        population = population + r*population*(1.0_dp-competition_load/K_values)
+
     end subroutine update_population
 
     subroutine mutate(population)
