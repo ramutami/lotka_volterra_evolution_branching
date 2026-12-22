@@ -43,11 +43,7 @@ program main
     do j = 1,Meshnum
         do i = 1,Meshnum
             competition(i,j) = C(traits(i),traits(j))
-            if (abs(traits(i)-traits(j)) <= 3.0_dp*sigma_mutation) then
-                mutation_prob(i,j) = Normal(traits(i)-traits(j),0.0_dp,sigma_mutation) !規格化はしない（抽選の時に勝手に規格化されるので。）
-            else
-                mutation_prob(i,j) = 0.0_dp
-            end if
+            mutation_prob(i,j) = Normal(traits(i)-traits(j),0.0_dp,sigma_mutation)
         end do
         K_values(j) = K(traits(j))
     end do
@@ -114,6 +110,7 @@ program main
         end do
         ! 更新
         population = population + r*population*(1.0_dp-competition_load/K_values)
+        where (population < 0.5_dp/real(population_normalizing_factor,dp)) population = 0.0_dp
 
     end subroutine update_population
 
