@@ -1,0 +1,215 @@
+% #region
+\documentclass[16pt,ja=standard,xelatex]{beamer}
+
+\usepackage{zxjatype}
+\usepackage[hiragino-pron]{zxjafont}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage[version=4]{mhchem}
+\usepackage{listings,xcolor}
+\usepackage{ulem}
+\usepackage{url}
+\usepackage{IEEEtrantools}
+\usepackage{empheq}
+\usepackage{subcaption}
+
+\captionsetup*[subfigure]{position=bottom}
+\captionsetup*[figure]{labelfont=bf,format=hang}
+\captionsetup*[table]{labelfont=bf}
+
+\usetheme{Madrid}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\normalfont\bfseries --}
+\setbeamertemplate{itemize subsubitem}{\(\circ\)}
+\setbeamertemplate{bibliography item}[text]
+
+%\setbeameroption{show notes}
+
+%\setbeameroption{show notes on second screen=right}
+%>>> bash(vscodeのterminalでいい):  pympress ./out/present.pdf
+
+
+%\setbeameroption{show only notes}
+\setbeameroption{hide notes}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\newcommand{\vs}[1]{\vskip#1\baselineskip}
+\newcommand{\eqn}[1]{\begin{equation*}#1\end{equation*}}
+\newcommand{\neqn}[1]{\begin{equation*}#1\end{equation*}}
+\newcommand{\neqns}[2]{\begin{IEEEeqnarray*}{#1}#2\end{IEEEeqnarray*}}
+\newcommand{\pdif}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\pdiftwice}[2]{\dfrac{\partial^{2}#1}{\partial #2^{2}}}
+\newcommand{\dif}[2]{\dfrac{d#1}{d#2}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\bracketnormal}[1]{\left(#1\right)}
+\newcommand{\brafrac}[2]{\left(\dfrac{#1}{#2}\right)}
+\newcommand{\curlybracket}[1]{\left\{#1\right\}}
+\newcommand{\notelist}[1]{{\tiny\begin{list}{$\bullet$}{\setlength{\leftmargin}{1.2em}\setlength{\labelwidth}{0.8em}\setlength{\labelsep}{0.3em}\setlength{\itemindent}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}#1\end{list}}}
+
+% #endregion
+
+\title[スライド]{
+  Lotka-Volterra競争モデルにおける進化的分岐の解析
+}
+
+
+\author{理学部地球惑星物理学科４年　三田村彰大}
+\date{}
+
+% #region  font size
+
+\setbeamerfont{itemize/enumerate body}{size=\footnotesize}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\tiny}
+\setbeamerfont{note page}{size=\footnotesize}
+\setbeamerfont{caption}{size=\scriptsize}
+
+\setbeamerfont{footnote}{size=\tiny}
+\setbeamerfont{footnote mark}{size=\tiny}
+
+\setbeamertemplate{footnote}{
+  \parindent=0pt
+  \hangindent=1.5em
+  \hangafter=1
+  \noindent
+  \makebox[1.0em][l]{\insertfootnotemark}
+  \insertfootnotetext\par
+}
+
+\begin{document}
+
+\footnotesize
+
+% #endregion
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{目的\hfill{\footnotesize 1/n}}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 進化において分岐がどのように発生するのかを観察したい。
+    \item 連続的な形質$x$を持つ集団についてLotka-Volterra競争モデルを用いて進化侵入解析を行い、$x$の長期的な進化動態を考察する。
+    \item 進化的特異点$x^*$を求め、$x^*$が\begin{enumerate}
+      \item ESSとなる条件
+      \item 進化的分岐点となる条件
+    \end{enumerate}を導出する。これにより進化的分岐（ニッチ分化）が生じる条件について考察する。
+    \item 数値シミュレーションにより実際に進化動態を検証する。
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{※参考資料とAIの利用について\hfill{\footnotesize 2/n}}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item モデルの選択と解析は日本数理生物学会ニュースレターに連載されていた
+    『【連載企画:数理の道具箱】Adaptive Dynamics入門』を参考にしている。\footnote{参考：\cite{ohtsuki2017a}\cite{ohtsuki2017b}。最初は自分でモデルを作ろうとしたが厳しかったため、先人の知恵を借りることとなった。が、実質的に論文紹介のような形になってしまっている感じが否めない…\\}
+    \item 数値シミュレーションにおいてはコーディング（主にデバッグ作業）にAIを用いている。また、
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 3/n}}}
+  \begin{itemize}
+    \item Lotka-Volterra競争モデルにおいては、環境収容力$K(x)$が最大となる$x^*$が進化的特異点となる。
+  \end{itemize}
+
+  \begin{figure}
+      \centering
+      \includegraphics[width=0.65\textwidth]{./image/evolution_image.png}
+      \caption{Lotka-Volterra競争モデルにおける進化の動態（イメージ）。集団の形質は環境収容力が最大となるように進化する。}
+    \end{figure}
+  
+\end{frame}
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 4/n}}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 個体間競争の広がり$\sigma_c$よりも環境収容力の広がり$\sigma_k$が大きい時、$x^*$は進化的分岐点(evolutionary branching point)となる。
+    \item[$\rightarrow$] 最適形質から離れることによるデメリットが十分小さく、個体間競争を避けるために最適形質から離れるメリットを打ち消さないとき、ニッチ分化が生じる。
+  \end{itemize}
+
+  \begin{figure}
+      \centering
+      \includegraphics[width=0.57\textwidth]{./image/branching_image.png}
+      \caption{$x^*$が進化的分岐点となる場合（イメージ）。}
+    \end{figure}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 5/n}}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 個体間競争の広がり$\sigma_c$よりも環境収容力の広がり$\sigma_k$が小さい時、$x^*$はESS(evolutionary stable strategy)となる。
+    \item[$\rightarrow$] 最適形質から離れることによるデメリットが大きく、個体間競争を避けるために最適形質から離れるメリットを打ち消してしまう時、ニッチ分化は生じない。
+  \end{itemize}
+
+  \begin{figure}
+      \centering
+      \includegraphics[width=0.57\textwidth]{./image/branching_image.png}
+      \caption{$x^*$が進化的分岐点となる場合（イメージ）。}
+    \end{figure}
+\end{frame}
+
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{参考文献\hfill{\footnotesize n/n}}}
+  \vs{0.5}
+  \footnotesize
+  \begin{thebibliography}{9}
+
+    \bibitem{ohtsuki2017a}
+    大槻 久 (2017).
+    Adaptive Dynamics入門 (3)
+    ～Canonical equationの導出～.
+    日本数理生物学会ニュースレター,
+    No.~81, pp.~23--28.
+    \url{https://www.jsmb.jp/newsletter/backnumbers/NL-81.pdf\#page=24}
+
+    \bibitem{ohtsuki2017b}
+    大槻 久 (2017).
+    Adaptive Dynamics入門 (4)
+    ～進化的特異点の分類とPIP～.
+    日本数理生物学会ニュースレター,
+    No.~82, pp.~29--34.
+    \url{https://www.jsmb.jp/newsletter/backnumbers/NL-82.pdf\#page=30}
+
+  \end{thebibliography}
+  
+  
+\end{frame}
+
+
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 2/n}}}
+  \vs{0.5}
+  
+  
+\end{frame}
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 2/n}}}
+  \vs{0.5}
+  
+  
+\end{frame}
+
+
+
+
+
+
+\end{document}

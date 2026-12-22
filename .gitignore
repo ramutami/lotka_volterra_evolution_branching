@@ -85,3 +85,61 @@ core.*
 # Generated animations
 *.mp4
 *.gif
+
+# ============================
+# tex
+# ============================
+
+# ==============================
+# LaTeX
+# ==============================
+
+# Auxiliary files
+*.aux
+*.toc
+*.lof
+*.lot
+*.loa
+*.lol
+*.thm
+*.spl
+*.auxlock
+
+# Compiler outputs
+*.dvi
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+
+# Beamer
+*.nav
+*.snm
+*.vrb
+
+# BibTeX / Biber
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.bbl-SAVE-ERROR
+
+# Index / Glossary / Acronyms
+*.idx
+*.ilg
+*.ind
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+
+# Other generated files
+*.cut
+*.brf
+*.dpth
+*.md5
+_minted*/
