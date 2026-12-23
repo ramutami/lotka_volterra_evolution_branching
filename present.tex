@@ -99,7 +99,7 @@
   \titlepage
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{目的\hfill{\footnotesize 1/n}}}
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{目的}}
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
@@ -114,60 +114,258 @@
   
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{※参考資料とAIの利用について\hfill{\footnotesize 2/n}}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{※参考資料とAIの利用について}}
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
     \item モデルの選択と解析は日本数理生物学会ニュースレターに連載されていた
-    『【連載企画:数理の道具箱】Adaptive Dynamics入門』を参考にしている。\footnote{参考：\cite{ohtsuki2017a}\cite{ohtsuki2017b}。最初は自分でモデルを作ろうとしたが厳しかったため、先人の知恵を借りることとなった。が、実質的に論文紹介のような形になってしまっている感じが否めない…\\}
-    \item 数値シミュレーションにおいてはコーディング（主にデバッグ作業）にAIを用いている。また、
+    『【連載企画:数理の道具箱】Adaptive Dynamics入門』を参考にしている。\footnote{参考：\cite{ohtsuki2017a}\cite{ohtsuki2017b}。最初は自分でモデルを作ろうとしたが厳しかったため、先人の知恵を借りることとなった。が、実質的に論文紹介のような形になってしまっている感じが否めない…}
+    \item 数値シミュレーションにおいてはコーディング（主にデバッグ作業）にAIを用いている。\footnote{
+      シミュレーションコード（fortran）および実験結果（jupyterノートブック）は\url{https://github.com/ramutami/lotka_volterra_evolution_branching}に置いている。\\
+    }また、スライドの誤字脱字等のチェックにもAIを用いている。
   \end{itemize}
   
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 3/n}}}
+\begin{frame}[t]
+  \vs{10}
+  \begin{center}
+    Part 1: Adaptive Dynamics
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-1 進化侵入解析}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 連続的な形質$x$を持つ集団を考える。この時、集団内の全個体が同じ$x$を持っている場合に形質$y$を持つ突然変異個体が侵入できるかどうかを考えたい。
+    \item 今形質$y$を持つ突然変異個体の適応度を$S(y,x)$とするとき、突然変異が十分稀であるとすれば突然変異が発生する前の集団は平衡状態にあると考えられるので、$S(x,x)=0$。となる。よって
+    \neqn{
+      S(y,x) > S(x,x) \Leftrightarrow S(y,x) > 0
+    }
+    の集団の形質は$y$に置き換わる。（突然変異個体は侵入に成功する。）逆に
+    \neqn{
+      S(y,x) < S(x,x) \Leftrightarrow S(y,x) < 0
+    }
+    の時形質$y$は集団には広がらず、突然変異個体は侵入に失敗する。
+    \item $S(y,x)$を\textbf{侵入適応度、invasion fitness}と呼ぶ。
+    
+  \end{itemize}
+  
+\end{frame}
+
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-2 Adaptive DynamicsにおけるCanonical equation}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 上記のような「突然変異→侵入」を繰り返す集団において、形質$x$がどのように時間変化するのかを考えたい。
+    \item 今、形質$x$で平衡状態にある集団で一出生あたりに突然変異が発生する確率を$\mu(x)$、突然変異によって形質$y=x+\Delta x$を持つ個体が生まれる確率を表す確率分布$M(\Delta x\; ; x)$の分散を$\sigma(x)^2$、平衡状態における集団の個体数を$N(x)$とする。この時$x$の時間発展は次の式に従う：
+
+    \begin{empheq}[box=\fbox]{align}
+      \dfrac{dx}{dt} = \dfrac{1}{2}\mu(x)\sigma(x)^2N(x)\left.\pdif{S(y,x)}{y}\right|_{y=x}
+    \end{empheq}
+
+    この式を特に（Adaptive dynamicsにおける）\textbf{Canonical equation（正準方程式）}と呼ぶ。
+    
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-3 Canonical equationの導出（概略）}}
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 集団の形質が$x$である時、一出生あたり確率$\mu(x)$で突然変異が発生する。突然変異が発生したとき、確率分布$M(\Delta x\; ; x)$に従って新たな形質$y = x+\Delta x$が抽選され、$S(y,x)>0$なら侵入に成功し集団の形質が変化する。
+    \item このとき突然変異形質が侵入に成功し集団内に広まる（あるいは絶滅する）までの時間スケールは考えている時間スケールに対して十分小さいものとする。（進化の時間スケールに対し侵入の時間スケールは十分小さく、$S(y,x)>0$が満たされるならば集団の形質は一瞬で置き換わると考えて良い。）
+    
+  \end{itemize}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./image/invasion_image.png}
+    \caption{進化のイメージ。オレンジ線は集団内に存在している形質を表す。}
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-3 Canonical equationの導出（概略）}}
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item このモデルをもとに、集団の形質が時間$\Delta t$の間に$y$に変化する確率$P_{x\to y}$を各$y$について計算する。これにより$x$の時間発展は
+    \neqn{
+      \dif{x}{t}\approx \dfrac{\mathbb{E}_{P_{x\to y}}\left[\; y \; \right]-x}{\Delta t} = \dfrac{1}{\Delta t}\bracketnormal{\displaystyle\int P_{x\to y}\cdot y \; dy - x}
+    }
+    と計算され、Canonical Equationが導かれる。（詳しくはAppendix参照。）
+    
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-3 Adaptive dynamicsのイメージ}}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./image/invasion_image.png}
+    \caption{進化のイメージ。オレンジ線は集団内に存在している形質を表す。}
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-5 進化的特異点}}
+  \vs{0.5}
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item Canonical equationは
+    \neqn{
+      \dif{x}{t} = C(x)\left.\pdif{S(y,x)}{y}\right|_{y=x}
+    }
+    と書くことができる。特に今、$C(x) = \frac{1}{2}\mu(x)\sigma(x)^2N(x)$は$C(x)>0$を満たすので、この力学系の平衡点$x^*$は
+    \begin{empheq}[box=\fbox]{align}
+      \quad \left.\pdif{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} = 0\quad 
+    \end{empheq}
+    を満たす点である。このような平衡点$x^*$を\textbf{進化的特異点}という。
+  \end{itemize}
+
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-6 収束安定性}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 力学系$dx/dt = f(x)$の平衡$x^*$は$f'(x^*)<0$なら局所安定、$f'(x^*)>0$なら不安定である。よって進化的特異点$x^*$が局所安定となるのは
+    \neqns{l}{
+      \dfrac{d}{dx}\left.\bracketnormal{C(x)\left.\pdif{S(y,x)}{y}\right|_{y=x}}\right|_{x^*} < 0 \\[5pt]
+      \qquad \Leftrightarrow C'(x^*)\left.\pdif{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} + C(x)\dfrac{d}{dx}\left.\bracketnormal{\left.\pdif{S(y,x)}{y}\right|_{y=x}}\right|_{x^*} < 0\\[10pt]
+      \qquad \Leftrightarrow \dfrac{d}{dx}\left.\bracketnormal{\left.\pdif{S(y,x)}{y}\right|_{y=x}}\right|_{x^*} < 0\\[10pt]
+      \qquad \Leftrightarrow \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < \left.\pdiftwice{S(y,x)}{x}\right|_{\substack{y=x^*\\x=x^*}}
+    }
+    となる時である。（詳しくはAppendixを参照。）
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-6 収束安定性}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 進化的特異点$x^*$が
+    \begin{empheq}[box=\fbox]{align}
+      \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < \left.\pdiftwice{S(y,x)}{x}\right|_{\substack{y=x^*\\x=x^*}}
+    \end{empheq}
+    を満たすとき、$x^*$は\textbf{収束安定（convergence stable）}な進化的特異点であるという。
+    \item $x^*$が収束安定な進化的特異点であれば、$x^*$はCanonical equationによって記述される力学系において局所的に安定な平衡点であり、$x$は$x^*$へと時間と共に近づいてゆく。{\color{red}しかし、Canonical Equationは$\partial S(y,x)\partial y|_{y=x}\neq 0$ の時のみに成立する方程式であることがその導出過程から分かる。}（詳しくはAppendixのCannonical Equationの導出を参照。）よって$x^*$が収束安定であったとしても、$x^*$にとどまり続けるとは限らない。
+    \item {\color{red}進化的特異点$x^*$に収束した後$x$がどのように時間発展するかは別途解析する必要がある。}それを行うのが次の\textbf{進化的安定性}の議論である。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 進化的安定性}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 Pairwise Invasibility Plot}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]
+  \vs{10}
+  \begin{center}
+    Part 2: Lotka-Volterra競争モデル
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-1 Lotka-Volterra競争モデル}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-2 進化的特異点}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性}}
+  \vs{0.5}
+
+\end{frame}
+
+
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
   \begin{itemize}
     \item Lotka-Volterra競争モデルにおいては、環境収容力$K(x)$が最大となる$x^*$が進化的特異点となる。
   \end{itemize}
 
   \begin{figure}
-      \centering
-      \includegraphics[width=0.65\textwidth]{./image/evolution_image.png}
-      \caption{Lotka-Volterra競争モデルにおける進化の動態（イメージ）。集団の形質は環境収容力が最大となるように進化する。}
-    \end{figure}
+    \centering
+    \includegraphics[width=0.65\textwidth]{./image/evolution_image.png}
+    \caption{Lotka-Volterra競争モデルにおける進化の動態（イメージ）。集団の形質は環境収容力が最大となるように進化する。}
+  \end{figure}
   
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 4/n}}}
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
     \item 個体間競争の広がり$\sigma_c$よりも環境収容力の広がり$\sigma_k$が大きい時、$x^*$は進化的分岐点(evolutionary branching point)となる。
-    \item[$\rightarrow$] 最適形質から離れることによるデメリットが十分小さく、個体間競争を避けるために最適形質から離れるメリットを打ち消さないとき、ニッチ分化が生じる。
+    \item[$\rightarrow$] 最適形質から離れると個体間競争が低下するというメリットを享受できる。しかし同時に最適形質から離れてしまうことにより環境収容力の低下というデメリットも発生する。環境収容力の広がりが個体間競争の広がりに比して十分大きければ最適形質から離れてもそこまでのデメリットではないので、ニッチの分化が生じる。
   \end{itemize}
 
   \begin{figure}
       \centering
-      \includegraphics[width=0.57\textwidth]{./image/branching_image.png}
+      \includegraphics[width=0.42\textwidth]{./image/branching_image.png}
       \caption{$x^*$が進化的分岐点となる場合（イメージ）。}
     \end{figure}
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 5/n}}}
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
     \item 個体間競争の広がり$\sigma_c$よりも環境収容力の広がり$\sigma_k$が小さい時、$x^*$はESS(evolutionary stable strategy)となる。
-    \item[$\rightarrow$] 最適形質から離れることによるデメリットが大きく、個体間競争を避けるために最適形質から離れるメリットを打ち消してしまう時、ニッチ分化は生じない。
+    \item[$\rightarrow$] 環境収容力の広がりが個体間競争の広がりに比して小さいと最適形質から離れることによるデメリットの方が大きくなるので、ニッチの分化は生じない。
   \end{itemize}
 
   \begin{figure}
       \centering
-      \includegraphics[width=0.57\textwidth]{./image/branching_image.png}
-      \caption{$x^*$が進化的分岐点となる場合（イメージ）。}
+      \includegraphics[width=0.57\textwidth]{./image/ESS_image.png}
+      \caption{$x^*$がESSとなる場合（イメージ）。}
     \end{figure}
 \end{frame}
 
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{参考文献\hfill{\footnotesize n/n}}}
+\begin{frame}[t]
+  \vs{10}
+  \begin{center}
+    Part 3: 数値シミュレーション
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 特異点近傍での挙動}}
+  \vs{0.5}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{まとめ}}
+  \vs{0.5}
+
+\end{frame}
+
+
+
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{参考文献}}
   \vs{0.5}
   \footnotesize
   \begin{thebibliography}{9}
@@ -194,19 +392,166 @@
 \end{frame}
 
 
+\begin{frame}[t]
+  \vs{10}
+  \begin{center}
+    Appendix
+  \end{center}
+\end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 2/n}}}
-  \vs{0.5}
-  
+
+
+
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 今、突然変異によって$y=x+\Delta x$が発生する時の$\Delta x$が従う分布の密度関数を$M(\Delta x\; ;x)$で表すものとする。またこの確率分布について対称性$M(\Delta x\; ; x) \allowbreak=\allowbreak M(-\Delta x \; ; x)$を仮定することにする。また、集団の個体数$N(x)$は十分大きく$N(x)\gg 1$と考えるものとする。
+    \item 突然変異形質が侵入に成功し集団内に広まる（あるいは絶滅する）までの時間スケールは考えている時間スケールに対して十分小さいものとする。（進化の時間スケールに対し侵入の時間スケールは十分小さく、$S(y,x)>0$が満たされるならば集団の形質は一瞬で置き換わると考えて良い。）
+    
+  \end{itemize}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{./image/invasion_image.png}
+    \caption{進化のイメージ。オレンジ線は集団内に存在している形質を表す。}
+  \end{figure}
   
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{結果の概要\hfill{\footnotesize 2/n}}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
   \vs{0.5}
-  
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 形質$x$で平衡状態にある集団が、時間$\Delta t$の間に形質$y$に置き換わる確率は、
+    \neqn{
+      \bracketnormal{\text{$\Delta t$の間に突然変異個体$y$が誕生する確率}}\times\bracketnormal{\text{$y$が侵入に成功する確率}}
+    }
+    として計算することができる。（ただし$\mu(x)$は十分小く、$\Delta t$の間に突然変異個体はせいぜい１個体しか生まれないものとする。）
+    \item 今侵入適応度を
+    \neqn{
+      S(y,x) = b(y,x) - d(y,x)
+    }
+    として出生率$b(y,x)$と死亡率$d(y,x)$に分解するとき、$\Delta t$の間に形質$y$の突然変異個体誕生する確率\footnote{
+      厳密には確率密度関数\\
+    }は
+    \neqn{
+      P_\text{mutation}(y) = \underbrace{N(x)b(x,x)\Delta t}_{\Delta t\text{間での出生数}}\times \underbrace{\mu(x)}_{\text{突然変異確率}}\times \underbrace{M(y-x\; ; x)}_{\text{突然変異個体の形質が$y$である確率}}
+    }
+    と計算できる。
+  \end{itemize}
   
 \end{frame}
 
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 次に、$y$が侵入に成功する確率を考える。今、$N(x)$が十分大きいため出生率$b(y,x)$および死亡率$d(y,x)$は侵入の過程においてほぼ一定であると考えられる。今、個体数$1$からスタートした出生率$b$および死亡率$d$が一定の個体が最終的に絶滅してしまう確率$E_\infty$は
+    \neqn{
+      E_\infty = \left\{\begin{aligned}
+        & 1 & (b \leq d)\\
+        & d/b & (b > d)
+      \end{aligned}\right.
+    }
+    と計算することができるので、$y$が侵入に成功する確率は近似的に
+    \neqn{
+      P_\text{invasion}(y) \approx \left\{\begin{aligned}
+        & 0 & \left(S(y,x)\leq 0\right)\\
+        & 1-\dfrac{d(y,x)}{b(y,x)} = \dfrac{S(y,x)}{b(y,x)} & \left(S(y,x) >  0\right)
+      \end{aligned}\right.
+    }
+    と計算できる。
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item よって形質$x$で平衡状態にある集団が時刻$\Delta t$の間に形質$y$に置き換わる確率は次のようになる。
+    \neqn{
+      P_{x\to y } = \left\{\begin{aligned}
+        & 0 &\left(S(y,x)\leq 0\right)\\
+        & \Delta t \, N(x)\mu(x)M(y-x ; x)S(y,x)\dfrac{b(x,x)}{b(y,x)} &\left(S(y,x) >  0\right)
+      \end{aligned}\right.
+    }
+    \item ここにさらに
+    \neqns{l}{
+      \dfrac{b(x,x)}{b(y,x)}\approx\dfrac{b(x,x)}{b(x,x) + \left.\pdif{b(y,x)}{y}\right|_{y=x}\Delta x} = 1 + \mathcal{O}(\Delta x)\\[10pt]
+      S(y,x)\approx \underbrace{S(x,x)}_{=0} + \left.\pdif{S(y,x)}{y}\right|_{y=x}\Delta x = \left.\pdif{S(y,x)}{y}\right|_{y=x}\Delta x
+    }
+    などを用いれば、最終的に$P_{x\to y}$は次のようになる。
+  \end{itemize}
+  
+\end{frame}
+
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
+  \vs{0.5}
+  \neqn{
+    P_{x\to y } = \left\{\begin{aligned}
+      & 0 &\left(S(y,x)\leq 0\right)\\
+      & N(x)\mu(x)M(y-x ; x)\curlybracket{\left.\pdif{S(y,x)}{y}\right|_{y=x}\Delta x + \mathcal{O}(\Delta x^2)}\Delta t &\left(S(y,x) >  0\right)
+    \end{aligned}\right.
+  }
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item ここで、形質の進化はその確率的な振る舞いから予測される期待値で表されると考えることにする。このことを用いれば、$x$の時間発展は次のように計算することができる。
+    \neqn{
+      \dif{x}{t}\approx  \dfrac{\mathbb{E}\left[\; y\;\right]-x}{\Delta t} = \dfrac{\displaystyle\int_{-\infty}^\infty P_{x\to y} y dy - x}{\Delta t} = \dfrac{\displaystyle\int_{-\infty}^\infty P_{x\to y} \Delta x d\Delta x}{\Delta t}
+    }
+    \vs{0.5}
+    これを、$\partial S(y,x)/\partial y \;|_{y=x}$の符号で場合分けして計算する。
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
+  \vs{0.5}
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item まず、$\partial S(y,x)/\partial y \;|_{y=x} > 0$の場合を考える。今
+     \neqn{
+      S(y,x)\approx \left.\pdif{S(y,x)}{y}\right|_{y=x}\Delta x
+    }
+    であるから$S(y,x) > 0 $となるのは$\Delta x > 0$の時のみであり、よって$P_{x\to y} > 0$となるのも$\Delta x >0$の場合のみである。よって
+    \neqns{lcl}{
+      \dfrac{\displaystyle\int_{-\infty}^\infty P_{x\to y} \Delta x d\Delta x}{\Delta t}&\; = \; & \displaystyle\int_0^\infty N(x)\mu(x)M(\Delta x\; ; x)\curlybracket{\left.\pdif{S(y,x)}{y}\right|_{y=x}\Delta x^2 + \mathcal{O}(\Delta x^3)}d\Delta x\\[10pt]
+      & \; = \; & N(x)\mu(x)\left.\pdif{S(y,x)}{y}\right|_{y=x}\times\displaystyle\int_{0}^\infty M(\Delta x\; ; x) \Delta x^2 d\Delta x
+    }
+    として計算できる。
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1. Canonical Equationの導出}}
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 特に今、その対称性から$\mathbb{E}_{M(\Delta x\; ; x)}\left[\;\Delta x\;\right]=0$であり、よって
+    \neqn{
+      \displaystyle\int_{0}^\infty M(\Delta x\; ; x) \Delta x^2 d\Delta x = \dfrac{1}{2}\bracketnormal{\mathbb{E}_{M(\Delta x\; ; x)}\left[\;\Delta x^2\;\right] - \mathbb{E}_{M(\Delta x\; ; x)}\left[\;\Delta x\;\right]^2} = \dfrac{\sigma(x)^2}{2} 
+    }
+    と計算できる。以上より
+    \neqn{
+      \dfrac{dx}{dt} = \dfrac{1}{2}\mu(x)\sigma(x)^2N(x)\left.\pdif{S(y,x)}{y}\right|_{y=x}
+    }
+    として正準方程式を得る。
+    \item また、$\partial S(y,x)/\partial y \;|_{y=x} < 0$の場合は$S(y,x) > 0 $となるのは$\Delta x < 0$の時のみであり、よって$P_{x\to y} > 0$となるのも$\Delta x <0$の場合のみであるから、
+   \neqns{lcl}{
+      \dfrac{\displaystyle\int_{-\infty}^\infty P_{x\to y} \Delta x d\Delta x}{\Delta t}&\; = \; & \displaystyle\int_{-\infty}^0 N(x)\mu(x)M(\Delta x\; ; x)\curlybracket{\left.\pdif{S(y,x)}{y}\right|_{y=x}\Delta x^2 + \mathcal{O}(\Delta x^3)}d\Delta x\\[10pt]
+      & \; = \; & N(x)\mu(x)\left.\pdif{S(y,x)}{y}\right|_{y=x}\times\displaystyle\int_{-\infty}^0 M(\Delta x\; ; x) \Delta x^2 d\Delta x
+    }
+    となる。よって$M(\Delta x\; ; x)$の対称性を考えれば同様にして正準方程式が導ける。
+    
+  \end{itemize}
+
+\end{frame}
 
 
 
