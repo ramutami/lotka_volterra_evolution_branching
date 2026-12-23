@@ -363,9 +363,58 @@
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
-    \item よって
+    \item よって（$x^*$の近傍では）侵入適応度$S(y;x^-,x^+)$は$x^-<y<x^+$で負となり、それ以外で正となる。（下図参照。）
+    \item 特に、侵入適応度が正の時突然変異個体は侵入可能であるから、形質は$x^-,x^+$の「外側」に向かって進化していく。（次ページ図参照。）
   \end{itemize}
 
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{./image/branching_func.png}
+    \caption{$x^*$近傍での侵入適応度$S(y;x^-,x^+)$のおおまかな形。}
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item よって（$x^*$の近傍では）侵入適応度$S(y;x^-,x^+)$は$x^-<y<x^+$で負となり、それ以外で正となる。（下図参照。）そのため$x^-,x^+$のさらに「外側」の形質が侵入する。（次ページ右図参照。）
+  \end{itemize}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{./image/branching_func.png}
+    \caption{$x^*$近傍での侵入適応度$S(y;x^-,x^+)$のおおまかな形。}
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
+  \vs{2}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./image/branching_transfer.png}
+    \caption{進化的分岐点$x^*$で二つの形質が共存している場合に、進化によってそれらの形質が$x^*$からどんどん離れていく様子。}
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
+
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item よって$x^*$が進化的分岐点の時、$x^-,x^+$という$x^*$をまたぐ二つの形質が侵入に成功すれば、その後どんどん二つの形質が$x^*$から離れていくことが予想される。（下図参照。）このような、形質が二つに「別れる」現象を\textbf{進化的分岐}と呼ぶ。
+    \item 逆に言えば、突然変異によって１形質のみが侵入に成功しても形質はすぐに$x^*$に戻ってしまう。あくまで$x^*$を跨ぐ２形質が侵入した時、進化的分岐が生じる。
+  
+  \end{itemize}
+
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{./image/branching_zoomed.png}
+    \caption{進化的分岐点での集団の形質の進化の模式図。オレンジ線が集団の形質を表す。拡大図の赤点が形質の侵入を表す。}
+  \end{figure}
+
 \end{frame}
 
 
@@ -375,10 +424,11 @@
 
 
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 Pairwise Invasibility Plot}}
-  \vs{0.5}
 
-\end{frame}
+% \begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 Pairwise Invasibility Plot}}
+%   \vs{0.5}
+
+% \end{frame}
 
 \begin{frame}[t]
   \vs{10}
@@ -389,89 +439,337 @@
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-1 Lotka-Volterra競争モデル}}
   \vs{0.5}
-
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 形質$x$を持つ個体の密度を$n(x)$とする時、Lotka-Volterra競争モデルにおいては集団の時間発展は次のように記述される。
+    \begin{empheq}[box=\fbox]{align}
+    \quad\dif{n(x)}{t}
+      =r n(x)\left(1-\frac{\displaystyle\int C(y,x)n(y)dy}{K(x)}\right)\quad
+    \end{empheq}
+    ※各形質（戦略）$x$に対し環境収容力$K(x)$が定まっていて、それを他の形質$y$と奪い合うことで個体密度の変化が決まるといったイメージ。
+    \item 今回は特に環境収容力$K(x)$と競争係数$C(y,x)$を
+    \neqn{
+      K(x)=K_0\exp\left(-\frac{x^2}{2\sigma_k^2}\right),
+      \qquad
+      C(y,x)=\exp\left(-\frac{(y-x)^2}{2\sigma_c^2}\right)
+    }
+    のように定めることにする。すなわち、$x=0$に近い形質ほど環境収容力が大きく、
+    また形質が似ている個体同士ほど強く競争するものとする。
+    \item この時、形質$x$の進化動態について考察する。
+  \end{itemize}
 \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-2 進化的特異点}}
   \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 初めに形質$x$のみが存在するとする。$C(x,x)=1$であるから、
+    \neqn{
+      \dif{n_x}{t}=r n_x\left(1-\frac{n_x}{K(x)}\right)
+      \quad\Longrightarrow\quad n_x^*=K(x).
+    }
+    \item この平衡状態に、形質$y$を持つ変異型が少数現れたとする。変異型同士の競争を無視できる極限で、侵入適応度は
+    \neqn{
+      \begin{aligned}
+        S(y,x)&=\left.\lim_{n_y\to0^+}\frac{1}{n_y}\dif{n_y}{t}\right|_{n_x=K(x)}\\[3pt]
+              &=r\left(1-\frac{C(y,x)K(x)}{K(y)}\right)\\[3pt]
+              &=r\left[1-\exp\left\{
+                \frac{y^2-x^2}{2\sigma_k^2}-\frac{(y-x)^2}{2\sigma_c^2}
+                \right\}\right].
+      \end{aligned}
+    }
+  \end{itemize}
+\end{frame}
 
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-2 進化的特異点}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.6em}
+    \item 侵入適応度を変異型の形質$y$について偏微分すると、
+    \neqn{
+      \pdif{S(y,x)}{y}=
+      -r\frac{C(y,x)K(x)}{K(y)}
+      \left(\frac{y}{\sigma_k^2}-\frac{y-x}{\sigma_c^2}\right).
+    }
+    \item $y=x$とおくと、競争係数の微分に由来する項はゼロになる。よって
+    \begin{empheq}[box=\fbox]{align}
+      D(x)=-\frac{rx}{\sigma_k^2},\qquad D(x^*)=0\ \Longleftrightarrow\ x^*=0.
+    \end{empheq}
+    \item[$\rightarrow$] 競争の幅$\sigma_c$によらず、環境収容力$K(x)$が最大となる点が唯一の進化的特異点となる。
+  \end{itemize}
 \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性}}
   \vs{0.5}
-
+  \begin{itemize}
+    \setlength{\itemsep}{0.55em}
+    \item \textbf{収束安定性}を調べる。選択勾配を$x$で微分すると、
+    \neqn{
+      D'(0)=-\frac{r}{\sigma_k^2}<0.
+    }
+    よって$x^*=0$は常に収束安定である。
+    \item 次に\textbf{進化的安定性}を調べる。元の集団の形質を$x=0$に固定すると、
+    \neqn{
+      S(y,0)=r\left[1-\exp\left\{
+      \frac{y^2}{2}\left(\frac{1}{\sigma_k^2}-\frac{1}{\sigma_c^2}\right)
+      \right\}\right].
+    }
+    したがって、$y=0$における曲率は
+    \begin{empheq}[box=\fbox]{align}
+      S_{yy}(0,0)=r\left(\frac{1}{\sigma_c^2}-\frac{1}{\sigma_k^2}\right).
+    \end{empheq}
+  \end{itemize}
 \end{frame}
 
-
-
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性}}
+  \vs{0.5}
   \begin{itemize}
-    \item Lotka-Volterra競争モデルにおいては、環境収容力$K(x)$が最大となる$x^*$が進化的特異点となる。
+    \setlength{\itemsep}{0.6em}
+    \item $x^*=0$は常に収束安定なので、侵入適応度の曲率によって次のように分類できる。
   \end{itemize}
+  \begin{table}
+    \centering
+    \renewcommand{\arraystretch}{1.55}
+    \setlength{\tabcolsep}{7pt}
+    \begin{tabular}{ccc}
+      \hline
+      幅の大小関係 & $S_{yy}(0,0)$ & $x^*=0$の分類 \\ \hline
+      $\sigma_c<\sigma_k$ & 正 & {\color{red}進化的分岐点} \\
+      $\sigma_c>\sigma_k$ & 負 & 連続安定戦略（CSS）\\
+      $\sigma_c=\sigma_k$ & ゼロ & 二次の判定では決まらない \\ \hline
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item 等号の場合、上のモデルでは任意の$y$に対し$S(y,0)=0$となる。
+    変異型の密度が有限のときの増減は別に調べる必要がある（付録3）。
+  \end{itemize}
+\end{frame}
 
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性（二型の共存）}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.55em}
+    \item 二型の形質が実際に離れていくかを確かめる。$x^*=0$を挟んで対称な二つの形質$x^-=-a,\ x^+=a$（$a>0$）を考える。
+    \item $q=C(a,-a)=\exp(-2a^2/\sigma_c^2)<1$とおく。
+    $K(a)=K(-a)$より、どちらも相手の単型集団に侵入できる。
+    \neqn{
+      S(a,-a)=S(-a,a)=r(1-q)>0.
+    }
+    \item 共存平衡での密度を$n_-,n_+$とすると、各型の増加率がゼロとなる条件から、
+    \neqn{
+      \begin{cases}
+        n_-+q n_+=K(a),\\
+        q n_-+n_+=K(a)
+      \end{cases}
+      \quad\Longrightarrow\quad
+      n_-=n_+=\frac{K(a)}{1+q}\equiv n_a.
+    }
+    \item[$\rightarrow$] 共存できることだけでは、形質の差が広がるかどうかはわからない。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性（二型の分岐）}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 共存平衡にある二型の集団へ、第三の形質$y$が侵入するとき、
+    \neqn{
+      S_2(y)\equiv S(y;-a,a)
+      =r\left[1-\frac{n_a\{C(y,-a)+C(y,a)\}}{K(y)}\right].
+    }
+    \item $y$で微分して$y=a$を代入すると、左右の対称性から
+    \neqn{
+      S_2'(a)=-S_2'(-a)
+      =ra\left(\frac{2q}{1+q}\frac{1}{\sigma_c^2}-\frac{1}{\sigma_k^2}\right).
+    }
+    \item $a\to0$で$q\to1$となる。したがって、$\sigma_c<\sigma_k$で$a>0$が十分に小さければ、
+    \neqn{
+      \boxed{S_2'(-a)<0<S_2'(a)}.
+    }
+    \item[$\rightarrow$] {\color{red}負の側ではさらに小さい形質が、正の側ではさらに大きい形質が有利になる。}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.4em}
+    \item 単型集団では、元の型から同じ距離だけ離れた二つの変異型は、同じ強さの競争を受ける。
+    \item[$\rightarrow$] 環境収容力の大きい側が有利になり、形質は$x^*=0$に近づく。
+  \end{itemize}
   \begin{figure}
     \centering
-    \includegraphics[width=0.65\textwidth]{./image/evolution_image.png}
-    \caption{Lotka-Volterra競争モデルにおける進化の動態（イメージ）。集団の形質は環境収容力が最大となるように進化する。}
+    \includegraphics[width=0.73\textwidth,height=0.51\textheight,keepaspectratio]{./image/evolution_image.png}
+    \caption{単型集団の形質が、環境収容力$K(x)$の最大点に近づく過程。}
   \end{figure}
-  
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
   \begin{itemize}
-    \setlength{\itemsep}{0.5em}
-    \item 個体間競争の広がり$\sigma_c$よりも環境収容力の広がり$\sigma_k$が大きい時、$x^*$は進化的分岐点(evolutionary branching point)となる。
-    \item[$\rightarrow$] 最適形質から離れると個体間競争が低下するというメリットを享受できる。しかし同時に最適形質から離れてしまうことにより環境収容力の低下というデメリットも発生する。環境収容力の広がりが個体間競争の広がりに比して十分大きければ最適形質から離れてもそこまでのデメリットではないので、ニッチの分化が生じる。
+    \setlength{\itemsep}{0.4em}
+    \item $\sigma_c<\sigma_k$のとき、競争の幅は環境収容力の幅より狭い。
+    \item[$\rightarrow$] $x^*=0$から少し離れると、環境収容力が下がる割合よりも、元の集団から受ける競争が弱まる割合の方が大きい。変異型は増加できる。
   \end{itemize}
-
   \begin{figure}
-      \centering
-      \includegraphics[width=0.42\textwidth]{./image/branching_image.png}
-      \caption{$x^*$が進化的分岐点となる場合（イメージ）。}
-    \end{figure}
+    \centering
+    \includegraphics[width=0.70\textwidth,height=0.50\textheight,keepaspectratio]{./image/branching_image.png}
+    \caption{$x^*$が進化的分岐点となる場合。形質が両側へ分かれる。}
+  \end{figure}
 \end{frame}
 
-\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
   \begin{itemize}
-    \setlength{\itemsep}{0.5em}
-    \item 個体間競争の広がり$\sigma_c$よりも環境収容力の広がり$\sigma_k$が小さい時、$x^*$はESS(evolutionary stable strategy)となる。
-    \item[$\rightarrow$] 環境収容力の広がりが個体間競争の広がりに比して小さいと最適形質から離れることによるデメリットの方が大きくなるので、ニッチの分化は生じない。
+    \setlength{\itemsep}{0.4em}
+    \item $\sigma_c>\sigma_k$のとき、競争の幅は環境収容力の幅より広い。
+    \item[$\rightarrow$] $x^*=0$から少し離れても競争はあまり弱まらず、環境収容力の方が急速に下がる。変異型は増加できない。
   \end{itemize}
-
   \begin{figure}
-      \centering
-      \includegraphics[width=0.57\textwidth]{./image/ESS_image.png}
-      \caption{$x^*$がESSとなる場合（イメージ）。}
-    \end{figure}
+    \centering
+    \includegraphics[width=0.70\textwidth,height=0.50\textheight,keepaspectratio]{./image/ESS_image.png}
+    \caption{$x^*$が進化的に安定な場合。集団の形質は最大点の近くにとどまる。}
+  \end{figure}
 \end{frame}
 
-
-\begin{frame}[t]
-  \vs{10}
+\begin{frame}[c]
   \begin{center}
-    Part 3: 数値シミュレーション
+    Part 3　数値シミュレーション
   \end{center}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束（計算方法）}}
   \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 形質の範囲$[-2,2]$を等分し、各区間の中心を$x_i$とする。
+    形質$x_i$の個体数を$10^4$で割った値を密度$n_i$とする。
+    \item 初期集団は単型とし、その形質を$x_0$、密度を$K(x_0)$とする。
+    \item 各ステップで、次の順に密度を更新する。
+  \end{itemize}
+  \vs{0.3}
+  \begin{enumerate}
+    \setlength{\itemsep}{0.6em}
+    \item 時間刻み$\Delta t=1$のオイラー法で競争による増減を求める。
+    \neqn{
+      \Delta n_i=r n_i\left(1-
+      \frac{\sum_j C(x_i,x_j)n_j}{K(x_i)}\right)
+    }
+    \item 更新後の密度が$5\times10^{-5}$を下回る形質は絶滅とする。
+    \item 確率$1/I$で集団全体から1個体の突然変異を試みる。親は密度に比例して選び、1個体分の密度$10^{-4}$を変異先に移す。親の型が1個体未満なら移さない。
+  \end{enumerate}
+\end{frame}
 
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束（実験条件）}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item $r=K_0=\sigma_k=1$とし、競争の幅$\sigma_c$を変える。
+    \item 親の形質を中心とする標準偏差$0.03$のガウス分布に従って、格子点から変異先を選ぶ。
+    \item ここでは集団全体に対して突然変異の間隔を設定する。第1部の一出生あたりの変異確率とは区別する。
+  \end{itemize}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{lrr}
+      \hline
+      & 実験1 & 実験2\\
+      \hline
+      初期形質$x_0$ & $\simeq -0.8$ & $0$\\
+      格子点数 & $5\,000$ & $10\,001$\\
+      突然変異を試みる平均間隔$I$ & $1\,000$ & $100$\\
+      計算ステップ数 & $10^6$ & $5\times10^4$\\
+      \hline
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item 乱数の種を42に固定した。図の横軸「世代」は計算ステップを、色は各時刻の最大密度に対する比$n_i/\max_j n_j$を表す。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束}}
+  \begin{itemize}
+    \item $\sigma_c=1.2>\sigma_k$のとき、最も個体数の多い形質は
+    $-0.8$付近から$x^*=0$に近づき、その後も$0$付近にとどまった。
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution1.2000_nolog.png}
+    \caption{実験1。密度が各時刻の最大値の$10\%$以上の形質を示す。}
+  \end{figure}
 \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
-  \vs{0.5}
-
+  \begin{itemize}
+    \item $\sigma_c=0.95<\sigma_k$のとき、集団は$x^*=0$に近づいた後、
+    正と負の方向に分かれ、二つの形質の差が広がった。
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution0.9500_nolog.png}
+    \caption{実験1。枝の位置$x\simeq\pm0.3$は、対称な二型での計算値$\pm0.297$に近い（付録4）。}
+  \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的特異点近傍での挙動}}
-  \vs{0.5}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
+  \begin{itemize}
+    \item 競争の幅をさらに狭めて$\sigma_c=0.7$とすると、
+    最初の分岐で生じた二つの集団が、それぞれ再び分岐した。
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution0.7000_nolog.png}
+    \caption{実験1。$10^6$ステップ後には、$x\simeq\pm0.4$と$x\simeq\pm1.2$に四つの枝が見える。}
+  \end{figure}
+\end{frame}
 
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
+  \begin{itemize}
+    \item $x_0=0$から出発し、低密度の変異型まで表示する。
+    $\sigma_c=1.5>\sigma_k$では、$x=0$の集団が優占し続けた。
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution1.5000_frequent_mutation_low_limit.png}
+    \caption{実験2。表示下限を最大密度の$10^{-4}$倍に下げると、$0$の周囲に変異型が点在する。}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
+  \begin{itemize}
+    \item 境界の$\sigma_c=\sigma_k=1$では全ての変異型で$S(y,0)=0$となる。
+    この値だけでは変異型が長期にわたって残るかどうかはわからない。
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution1.0000_frequent_mutation_low_limit.png}
+    \caption{実験2。$0$の周囲に低密度の変異型が帯状に現れ、$x=0$の集団が優占した。}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
+  \begin{itemize}
+    \item $\sigma_c=0.5<\sigma_k$では、初めから$x^*=0$に集団を置いても分岐した。最初の二つの枝は、時間とともにさらに分かれた。
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution0.5000_frequent_mutation_low_limit.png}
+    \caption{実験2。各時刻の最大密度の$10^{-4}$倍以上の形質を表示した。}
+  \end{figure}
 \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{まとめ}}
   \vs{0.5}
-
+  \begin{itemize}
+    \setlength{\itemsep}{0.8em}
+    \item 今回のLotka-Volterra競争モデルでは、環境収容力が最大となる$x^*=0$が唯一の進化的特異点であり、常に収束安定である。
+    \item $x^*$に近づいた後の進化は、競争の幅$\sigma_c$と環境収容力の幅$\sigma_k$の大小関係によって変わる。
+    \begin{itemize}
+      \setlength{\itemsep}{0.4em}
+      \item $\sigma_c<\sigma_k$ならば、$x^*$は{\color{red}進化的分岐点}となる。共存する近い二型は互いに離れる方向へ進化する。
+      \item $\sigma_c>\sigma_k$ならば、$x^*$は\textbf{連続安定戦略（CSS）}となる。
+      \item $\sigma_c=\sigma_k$ならば、任意の$y$で$S(y,0)=0$となる。
+    \end{itemize}
+    \item $\sigma_k=1$の数値実験では、$\sigma_c=1.2$で単型に近い状態が続き、$0.95$で二型への分岐、$0.7$でさらにその先の分岐を観察した。
+  \end{itemize}
 \end{frame}
+
 
 
 
