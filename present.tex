@@ -19,7 +19,7 @@
 \usepackage{subcaption}
 
 \captionsetup*[subfigure]{position=bottom}
-\captionsetup*[figure]{labelfont=bf,format=hang}
+\captionsetup*[figure]{labelfont=bf}
 \captionsetup*[table]{labelfont=bf}
 
 \usetheme{Madrid}
@@ -206,7 +206,7 @@
 
   \begin{figure}
     \centering
-    \includegraphics[width=0.9\textwidth]{./image/invasion_image.png}
+    \includegraphics[width=1.0\textwidth]{./image/image_adaptive.png}
     \caption{進化のイメージ。オレンジ線は集団内に存在している形質を表す。}
   \end{figure}
 
@@ -260,10 +260,120 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 進化的安定性}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-6 収束安定性}}
   \vs{0.5}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./image/convergence_image.png}
+    \caption{収束安定な進化的特異点$x^*$への収束の模式図。オレンジ線は集団の形質を表す。（実際には拡大図のように突然変異によって不連続に変化している。）今$x^*$は収束安定なので形質は$x^*$へと収束することが保障されるが、$x^*$に収束した後に集団の形質がどのように変化するかはCanonical Equationだけからは予測できない。}
+  \end{figure}
 
 \end{frame}
+
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 進化的安定性}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 進化的特異点における進化の動態を解析するために、侵入適応度$S(y,x^*)$を進化的特異点$x^*$の近傍で二次までテイラー展開すると次のようになる。
+    \neqn{
+      S(y,x^*) \approx \underbrace{S(x^*,x^*)}_{=0} + \underbrace{\left.\pdif{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}}}_{=0}\bracketnormal{y-x^*} + \dfrac{1}{2}\left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}}\bracketnormal{y-x^*}^2
+    }
+    \item よって$x^*$の十分近傍では$S(y,x^*)$の符号は$\partial ^2 S/\partial y^2|_{y=x^*,x=x^*}$の符号によって決まる。今$S(y,x^*)>0$の時形質$y$が侵入に成功し集団の形質は変化してしまうので、進化的特異点において形質がそれ以上変化しない条件は$S(y,x^*)<0$となることであり、それはすなわち
+    \begin{empheq}[box=\fbox]{align}
+      \quad \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < 0\quad 
+    \end{empheq}
+    となることを意味する。この条件を満たす進化的特異点を\textbf{進化的安定（Evolutionary stable）}といい、特に戦略としてみたときの$x^*$を\textbf{進化的安定な戦略（Evolutionary stable strategy, ESS）}と呼ぶ。
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 進化的安定性}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item よって、進化的特異点には「進化によってその特異点に辿り着くか」を表す\textbf{収束安定性（Convergence stability, CS）}という観点と、「特異点に辿り着いた後それ以上形質が変化しないか」を表す\textbf{進化的安定性（Evolutionary stability, ES）}という観点の二つの観点が存在している。これにより４通りの安定性が存在することになり、これを分類したものが以下。
+    \vs{1}
+    \begin{table}
+      \centering
+      \renewcommand{\arraystretch}{1.8}
+      \setlength{\tabcolsep}{8pt}
+      \begin{tabular}{c|cc}
+        \hline
+        & ESS & not ESS \\ \hline
+        CS
+          & 連続安定戦略
+          & 進化的分岐点 \\
+        not CS
+          & エデンの園
+          & - \\ \hline
+      \end{tabular}
+      \caption{進化的特異点の分類}
+    \end{table}
+    以下でそれぞれについて分析していく。
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 進化的安定性}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item (1)収束安定かつ進化的安定（CS \& ESS）
+    \begin{itemize}
+      \item このような形質（戦略）を\textbf{連続安定戦略（continuously stable strategy, CSS）}と呼ぶ。
+      \item 集団は進化によりこの特異点に到達し、かつ一度到達するとそれ以上形質は変化しない。
+    \end{itemize}
+    \item (2)収束安定だが進化的不安定（CS \& not ESS）
+    \begin{itemize}
+      \item このような形質（戦略）を\textbf{進化的分岐点（Evolutionary branching point）}と呼ぶ。
+      \item 集団は進化によりこの特異点に到達するが、特異点にとどまることができない。
+    \end{itemize}
+    \item (3)収束不安定だが進化的安定（not CS \& ESS）
+    \begin{itemize}
+      \item このような形質（戦略）を\textbf{エデンの園（Garden of Eden）}と呼ぶ。
+      \item この特異点に到達できればそれ以上進化することはないが、そもそもこの特異点に到達することができない。
+    \end{itemize}
+    \item (4)収束不安定かつ進化的不安定（not CS \& not ESS）
+    \begin{itemize}
+      \item このような特異点は到達することはないし、仮に到達できたとしてもその特異点にとどまることはできない。
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 進化的特異点$x^*$が進化的分岐点である時、集団の形質は$x^*$に向かって進化するが$x^*$に到達してもそこにとどまることができないことが予言されている。しかし、仮に$y\neq x^*$に形質が変わったとすると、その後再び$x^*$へ向けて形質が収束していくことが$x^*$の収束安定性から予想されるため、進化的分岐点においては常に$x^*$から離れたり近づいたりするように思われる。
+    \item しかし、実際にはこのような挙動は観察されない。そうではなく、{\color{red}形質が二方向に分化する進化的分岐が生じる。}
+    \item これを示すために、今$x^*$から少し離れた$x^+,x^-$（$x^-,x^*,x^+$）が侵入に成功し平衡状態に至っている場合を考える。この時突然変異系質$y$の侵入適応度$S(y;x^-,x^+)$は
+    \neqn{
+      S(x^-;x^-,x^+) = S(x^+;x^-,x^+) = 0
+    }
+    \vs{0.5}
+    をみたす。さらに、$x^-,x^+,y $はいずれも$x^*$に十分近いと考えられるから、
+    \neqn{
+      \pdiftwice{S(y;x^-,x^+)}{y}\approx \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} > 0 \quad \bracketnormal{\because\;  x^* \text{not ESS}}
+    }
+    となる。
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item よって
+  \end{itemize}
+
+\end{frame}
+
+
+
+
+
+
+
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-7 Pairwise Invasibility Plot}}
   \vs{0.5}
@@ -353,7 +463,7 @@
 
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 特異点近傍での挙動}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的特異点近傍での挙動}}
   \vs{0.5}
 
 \end{frame}
