@@ -539,56 +539,53 @@
       $\sigma_c=\sigma_k$ & ゼロ & 二次の判定では決まらない \\ \hline
     \end{tabular}
   \end{table}
-  \begin{itemize}
-    \item 等号の場合、上のモデルでは任意の$y$に対し$S(y,0)=0$となる。
-    変異型の密度が有限のときの増減は別に調べる必要がある（付録3）。
-  \end{itemize}
+
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性（二型の共存）}}
-  \vs{0.5}
-  \begin{itemize}
-    \setlength{\itemsep}{0.55em}
-    \item 二型の形質が実際に離れていくかを確かめる。$x^*=0$を挟んで対称な二つの形質$x^-=-a,\ x^+=a$（$a>0$）を考える。
-    \item $q=C(a,-a)=\exp(-2a^2/\sigma_c^2)<1$とおく。
-    $K(a)=K(-a)$より、どちらも相手の単型集団に侵入できる。
-    \neqn{
-      S(a,-a)=S(-a,a)=r(1-q)>0.
-    }
-    \item 共存平衡での密度を$n_-,n_+$とすると、各型の増加率がゼロとなる条件から、
-    \neqn{
-      \begin{cases}
-        n_-+q n_+=K(a),\\
-        q n_-+n_+=K(a)
-      \end{cases}
-      \quad\Longrightarrow\quad
-      n_-=n_+=\frac{K(a)}{1+q}\equiv n_a.
-    }
-    \item[$\rightarrow$] 共存できることだけでは、形質の差が広がるかどうかはわからない。
-  \end{itemize}
-\end{frame}
+% \begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性（二型の共存）}}
+%   \vs{0.5}
+%   \begin{itemize}
+%     \setlength{\itemsep}{0.55em}
+%     \item 二型の形質が実際に離れていくかを確かめる。$x^*=0$を挟んで対称な二つの形質$x^-=-a,\ x^+=a$（$a>0$）を考える。
+%     \item $q=C(a,-a)=\exp(-2a^2/\sigma_c^2)<1$とおく。
+%     $K(a)=K(-a)$より、どちらも相手の単型集団に侵入できる。
+%     \neqn{
+%       S(a,-a)=S(-a,a)=r(1-q)>0.
+%     }
+%     \item 共存平衡での密度を$n_-,n_+$とすると、各型の増加率がゼロとなる条件から、
+%     \neqn{
+%       \begin{cases}
+%         n_-+q n_+=K(a),\\
+%         q n_-+n_+=K(a)
+%       \end{cases}
+%       \quad\Longrightarrow\quad
+%       n_-=n_+=\frac{K(a)}{1+q}\equiv n_a.
+%     }
+%     \item[$\rightarrow$] 共存できることだけでは、形質の差が広がるかどうかはわからない。
+%   \end{itemize}
+% \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性（二型の分岐）}}
-  \vs{0.5}
-  \begin{itemize}
-    \setlength{\itemsep}{0.5em}
-    \item 共存平衡にある二型の集団へ、第三の形質$y$が侵入するとき、
-    \neqn{
-      S_2(y)\equiv S(y;-a,a)
-      =r\left[1-\frac{n_a\{C(y,-a)+C(y,a)\}}{K(y)}\right].
-    }
-    \item $y$で微分して$y=a$を代入すると、左右の対称性から
-    \neqn{
-      S_2'(a)=-S_2'(-a)
-      =ra\left(\frac{2q}{1+q}\frac{1}{\sigma_c^2}-\frac{1}{\sigma_k^2}\right).
-    }
-    \item $a\to0$で$q\to1$となる。したがって、$\sigma_c<\sigma_k$で$a>0$が十分に小さければ、
-    \neqn{
-      \boxed{S_2'(-a)<0<S_2'(a)}.
-    }
-    \item[$\rightarrow$] {\color{red}負の側ではさらに小さい形質が、正の側ではさらに大きい形質が有利になる。}
-  \end{itemize}
-\end{frame}
+% \begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-3 進化的特異点の安定性（二型の分岐）}}
+%   \vs{0.5}
+%   \begin{itemize}
+%     \setlength{\itemsep}{0.5em}
+%     \item 共存平衡にある二型の集団へ、第三の形質$y$が侵入するとき、
+%     \neqn{
+%       S_2(y)\equiv S(y;-a,a)
+%       =r\left[1-\frac{n_a\{C(y,-a)+C(y,a)\}}{K(y)}\right].
+%     }
+%     \item $y$で微分して$y=a$を代入すると、左右の対称性から
+%     \neqn{
+%       S_2'(a)=-S_2'(-a)
+%       =ra\left(\frac{2q}{1+q}\frac{1}{\sigma_c^2}-\frac{1}{\sigma_k^2}\right).
+%     }
+%     \item $a\to0$で$q\to1$となる。したがって、$\sigma_c<\sigma_k$で$a>0$が十分に小さければ、
+%     \neqn{
+%       \boxed{S_2'(-a)<0<S_2'(a)}.
+%     }
+%     \item[$\rightarrow$] {\color{red}負の側ではさらに小さい形質が、正の側ではさらに大きい形質が有利になる。}
+%   \end{itemize}
+% \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-4 定性的な解釈}}
   \begin{itemize}
@@ -719,6 +716,17 @@
   \end{figure}
 \end{frame}
 
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
+  \begin{itemize}
+    \item $\sigma_c=0.25$とすると激しい分岐が見られた
+  \end{itemize}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution0.2500_nolog.png}
+    \caption{実験1。$\sigma_c = 0.25$}
+  \end{figure}
+\end{frame}
+
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
   \begin{itemize}
     \item $x_0=0$から出発し、低密度の変異型まで表示する。
@@ -731,25 +739,25 @@
   \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
-  \begin{itemize}
-    \item 境界の$\sigma_c=\sigma_k=1$では全ての変異型で$S(y,0)=0$となる。
-    この値だけでは変異型が長期にわたって残るかどうかはわからない。
-  \end{itemize}
-  \begin{figure}
-    \centering
-    \includegraphics[width=0.91\textwidth]{./image/evolution1.0000_frequent_mutation_low_limit.png}
-    \caption{実験2。$0$の周囲に低密度の変異型が帯状に現れ、$x=0$の集団が優占した。}
-  \end{figure}
-\end{frame}
+% \begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
+%   \begin{itemize}
+%     \item 境界の$\sigma_c=\sigma_k=1$では全ての変異型で$S(y,0)=0$となる。
+%     この値だけでは変異型が長期にわたって残るかどうかはわからない。
+%   \end{itemize}
+%   \begin{figure}
+%     \centering
+%     \includegraphics[width=0.91\textwidth]{./image/evolution1.0000_frequent_mutation_low_limit.png}
+%     \caption{実験2。$0$の周囲に低密度の変異型が帯状に現れ、$x=0$の集団が優占した。}
+%   \end{figure}
+% \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
   \begin{itemize}
-    \item $\sigma_c=0.5<\sigma_k$では、初めから$x^*=0$に集団を置いても分岐した。最初の二つの枝は、時間とともにさらに分かれた。
+    \item $\sigma_c=0.95<\sigma_k$では、$\sigma_c = 1.5$と違い、突然変異体が消失しないことが確認できた。
   \end{itemize}
   \begin{figure}
     \centering
-    \includegraphics[width=0.91\textwidth]{./image/evolution0.5000_frequent_mutation_low_limit.png}
+    \includegraphics[width=0.91\textwidth]{./image/evolution0.9500_frequent_mutation_low_limit.png}
     \caption{実験2。各時刻の最大密度の$10^{-4}$倍以上の形質を表示した。}
   \end{figure}
 \end{frame}
