@@ -99,6 +99,13 @@
   \titlepage
 \end{frame}
 
+\begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{}}
+  \vs{8}
+  \begin{center}
+    ※暫定版（12/23日現在）
+  \end{center}
+\end{frame}
+
 \begin{frame}[t,shrink=1]{\makebox[0.93\paperwidth][l]{目的}}
   \vs{0.5}
   \begin{itemize}
@@ -242,7 +249,7 @@
       \qquad \Leftrightarrow \dfrac{d}{dx}\left.\bracketnormal{\left.\pdif{S(y,x)}{y}\right|_{y=x}}\right|_{x^*} < 0\\[10pt]
       \qquad \Leftrightarrow \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < \left.\pdiftwice{S(y,x)}{x}\right|_{\substack{y=x^*\\x=x^*}}
     }
-    となる時である。（詳しくはAppendixを参照。）
+    となる時である。（詳しくはAppendixを参照。（追記予定））
   \end{itemize}
 \end{frame}
 
@@ -255,7 +262,7 @@
       \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < \left.\pdiftwice{S(y,x)}{x}\right|_{\substack{y=x^*\\x=x^*}}
     \end{empheq}
     を満たすとき、$x^*$は\textbf{収束安定（convergence stable）}な進化的特異点であるという。
-    \item $x^*$が収束安定な進化的特異点であれば、$x^*$はCanonical equationによって記述される力学系において局所的に安定な平衡点であり、$x$は$x^*$へと時間と共に近づいてゆく。{\color{red}しかし、Canonical Equationは$\partial S(y,x)\partial y|_{y=x}\neq 0$ の時のみに成立する方程式であることがその導出過程から分かる。}（詳しくはAppendixのCannonical Equationの導出を参照。）よって$x^*$が収束安定であったとしても、$x^*$にとどまり続けるとは限らない。
+    \item $x^*$が収束安定な進化的特異点であれば、$x^*$はCanonical equationによって記述される力学系において局所的に安定な平衡点であり、$x$は$x^*$へと時間と共に近づいてゆく。{\color{red}しかし、Canonical Equationは$\partial S(y,x)\partial y|_{y=x}\neq 0$ の時のみに成立する方程式であることがその導出過程から分かる。}（詳しくはAppendixのCannonical Equationの導出を参照。（追記予定））よって$x^*$が収束安定であったとしても、$x^*$にとどまり続けるとは限らない。
     \item {\color{red}進化的特異点$x^*$に収束した後$x$がどのように時間発展するかは別途解析する必要がある。}それを行うのが次の\textbf{進化的安定性}の議論である。
   \end{itemize}
 \end{frame}
@@ -360,20 +367,20 @@
 
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
-  \begin{itemize}
-    \setlength{\itemsep}{0.5em}
-    \item よって（$x^*$の近傍では）侵入適応度$S(y;x^-,x^+)$は$x^-<y<x^+$で負となり、それ以外で正となる。（下図参照。）
-    \item 特に、侵入適応度が正の時突然変異個体は侵入可能であるから、形質は$x^-,x^+$の「外側」に向かって進化していく。（次ページ図参照。）
-  \end{itemize}
+% \begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
+%   \begin{itemize}
+%     \setlength{\itemsep}{0.5em}
+%     \item よって（$x^*$の近傍では）侵入適応度$S(y;x^-,x^+)$は$x^-<y<x^+$で負となり、それ以外で正となる。（下図参照。）
+%     \item 特に、侵入適応度が正の時突然変異個体は侵入可能であるから、形質は$x^-,x^+$の「外側」に向かって進化していく。（次ページ図参照。）
+%   \end{itemize}
 
-  \begin{figure}
-    \centering
-    \includegraphics[width=0.6\textwidth]{./image/branching_func.png}
-    \caption{$x^*$近傍での侵入適応度$S(y;x^-,x^+)$のおおまかな形。}
-  \end{figure}
+%   \begin{figure}
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{./image/branching_func.png}
+%     \caption{$x^*$近傍での侵入適応度$S(y;x^-,x^+)$のおおまかな形。}
+%   \end{figure}
 
-\end{frame}
+% \end{frame}
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{1-8 進化的分岐}}
   \begin{itemize}
@@ -441,43 +448,99 @@
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
-    \item 形質$x$を持つ個体の密度を$n(x)$とする時、Lotka-Volterra競争モデルにおいては集団の時間発展は次のように記述される。
-    \begin{empheq}[box=\fbox]{align}
-    \quad\dif{n(x)}{t}
-      =r n(x)\left(1-\frac{\displaystyle\int C(y,x)n(y)dy}{K(x)}\right)\quad
-    \end{empheq}
-    ※各形質（戦略）$x$に対し環境収容力$K(x)$が定まっていて、それを他の形質$y$と奪い合うことで個体密度の変化が決まるといったイメージ。
-    \item 今回は特に環境収容力$K(x)$と競争係数$C(y,x)$を
-    \neqn{
-      K(x)=K_0\exp\left(-\frac{x^2}{2\sigma_k^2}\right),
-      \qquad
-      C(y,x)=\exp\left(-\frac{(y-x)^2}{2\sigma_c^2}\right)
+    \item 授業で扱った２種間の資源競争モデルを思い出す。今、同一資源を巡って競争する種１と種２の密度をそれぞれ$n_1(t),n_2(t)$とし、それぞれの成長率を$r_1,r_2$、環境収容力を$k_1,k_2$とする時、Lotka-Volterra競争モデルは以下の式で表されるのであった。
+    \neqns{l}{
+      \dif{n_1(t)}{t}= r_1n_1(t)\bracketnormal{1-\dfrac{n_1(t) + \alpha_{12}n_2(t)}{k_1}}\\[5pt]
+      \dif{n_2(t)}{t}= r_2n_2(t)\bracketnormal{1-\dfrac{n_2(t) + \alpha_{21}n_1(t)}{k_2}}
     }
-    のように定めることにする。すなわち、$x=0$に近い形質ほど環境収容力が大きく、
-    また形質が似ている個体同士ほど強く競争するものとする。
-    \item この時、形質$x$の進化動態について考察する。
+    ただし$\alpha_{ij}$は競争係数であり、同一の資源を奪い合う種$j$の存在によって種$i$の個体数増加率がどの程度抑制されるかを表す。
+    \item この２種間の資源競争モデルを拡張し、多様な形質を持つ集団内での資源競争モデルを考える。
   \end{itemize}
+  % \begin{figure}
+  %   \centering
+  %   \includegraphics[width=0.5\textwidth,height=0.51\textheight,keepaspectratio]{./image/lotka_volterra_2species.png}
+  %   \caption{２種間競争のイメージ}
+  % \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-2 進化的特異点}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-1 Lotka-Volterra競争モデル}}
+  \vs{4}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.51\textheight,keepaspectratio]{./image/lotka_volterra_2species.png}
+    \caption{２種間競争のイメージ。資源を巡る競争を通じてそれぞれの種は対抗する種の個体数増加を抑制し、その程度は競争係数$\alpha_{ij}$で表される。また、自身の個体数が増加しすると境収容能力を圧迫することにより自身の個体数増加も抑制される。}
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-1 Lotka-Volterra競争モデル}}
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
-    \item 初めに形質$x$のみが存在するとする。$C(x,x)=1$であるから、
+    \item 今、連続的な形質$x\in\Real$を考え、集団の中で形質$x$を持つ個体の密度を$n(t,x)$とする。この時、資源を巡って個体同士が競争する場合の$n(t,x)$の時間発展は次のLotka-Volterra競争モデルで表される。
+    \vs{0.5}
+    \begin{empheq}[box=\fbox]{align}
+      \quad\dif{n(t,x)}{t} = r\, n(t,x)\bracketnormal{1-\dfrac{\displaystyle\int_\Real C(x,y)n(t,y) dy}{K(x)}}\quad\label{eqn:5}
+    \end{empheq}
+    \vs{0.5}
+    \item ただし$r$は集団に共通の成長率、$K(x)$は$x$ごとに定まる環境収容力であり、$C(x,y)$（競争係数）は形質$y$を持つ個体の存在によって形質$x$を持つ個体の増加率がどの程度抑制されるかを表す。（※ただし$C(x,x) = 1$とする。）
+  \end{itemize}
+
+  % \begin{figure}
+  %   \centering
+  %   \includegraphics[width=0.5\textwidth,height=0.51\textheight,keepaspectratio]{./image/lotka_volterra_continuous.png}
+  %   \caption{連続的な形質の間での競争のイメージ}
+  % \end{figure}
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-1 Lotka-Volterra競争モデル}}
+  \vs{1}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.51\textheight,keepaspectratio]{./image/lotka_volterra_continuous.png}
+    \caption{連続的な形質を持つ個体集団における競争のイメージ。資源を巡る競争を通じて各個体はお互いにその繁殖を抑制し合う。形質$x'$を持つ個体が形質$x$を持つ個体の個体数増加に与える抑制の大きさの程度は$C(x,x')$で表され、自身と同じ形質を持つ個体に対しても$C(x,x)=1$でその繁殖を抑制する。（２ページ前の図と比較すると、このモデルが２種間競争Lotka-Volterraモデルの自然な拡張になっていることがわかる。）}
+  \end{figure}
+
+\end{frame}
+
+
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-1 Lotka-Volterra競争モデル}}
+  \vs{0.5}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item 環境収容力$K(x)$は形質$x$がどの程度生存に適しているかを表すと考えることができる。（$\because K(x)$が大きいほど$d n(t,x)/dt$が大きく繁殖しやすい。）また、$C(y,x)$は形質$y$と形質$x$の間で発生する競争の大きさを表すと考えることができる。（$\because C(y,x)$が大きいほど$n(t,y)$は$dn(t,x)/dt$により大きな負の寄与を与える。）
+    \item 今回は\cite{ohtsuki2017a}を参考に、環境収容力$K(x)$と競争係数$C(y,x)$を以下のようなガウス型の分布として与える。
+    \begin{empheq}[box=\fbox]{align}
+      \quad K(x)=K_0\exp\left(-\frac{x^2}{2\sigma_k^2}\right)\;\;,
+      \quad
+      C(y,x)=\exp\left(-\frac{(y-x)^2}{2\sigma_c^2}\right)\quad \label{eqn:6}
+    \end{empheq}
+    すなわち、$x=0$に近い形質ほど競争に有利であり、また形質が似ている個体同士ほど激しく競争するようなモデルを考える。
+  \end{itemize}
+  \vs{1}
+  → (\ref{eqn:5})(\ref{eqn:6})式で表されるモデルにAdaptive dynamicsを適用し、形質$x$の進化動態を考察する。
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2-2 進化的特異点}}
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item Adaptive dynamicsの議論に従い、まずは侵入適応度を計算する。そのためにまずは、集団内の全個体が同じ形質$x$を持つ場合の個体数密度$n(t,x)$を計算する。
+    \item 今、$C(x,x)=1$であり平衡においては$n(t,y) = \delta(y-x)$であるから
     \neqn{
-      \dif{n_x}{t}=r n_x\left(1-\frac{n_x}{K(x)}\right)
-      \quad\Longrightarrow\quad n_x^*=K(x).
+      \dif{n(t,x)}{t}=r\,n(t,x)\left(1-\frac{n(t,x)}{K(x)}\right)
+      % \quad\Longrightarrow\quad n_x^*=K(x).
     }
-    \item この平衡状態に、形質$y$を持つ変異型が少数現れたとする。変異型同士の競争を無視できる極限で、侵入適応度は
-    \neqn{
-      \begin{aligned}
-        S(y,x)&=\left.\lim_{n_y\to0^+}\frac{1}{n_y}\dif{n_y}{t}\right|_{n_x=K(x)}\\[3pt]
-              &=r\left(1-\frac{C(y,x)K(x)}{K(y)}\right)\\[3pt]
-              &=r\left[1-\exp\left\{
+    となり、よって平衡状態においては$d n(t,x)/dt = 0$から$n^*(x) = K(x)$となる。
+    \item よって、この平衡状態に形質$y$を持つ突然変異個体が１個体現れたとすると、その個体数密度の増加率は次のようになる。
+    \neqns{lcl}{
+      \dif{n(t,y)}{t} & \; = \; & r\, n(t,y)\bracketnormal{1 - \dfrac{1}{K(y)}\displaystyle\int_\Real C(y,y'){\color{red}n(t,y')}dy'}\\
+      & \; \approx \; & r\, n(t,y)\bracketnormal{1 - \dfrac{1}{K(y)}\displaystyle\int_\Real C(y,y'){\color{red}\delta(y'-x)n^*(x)}dy'}\\
+      & \; = \; & r\, n(t,y)\left\{1-\exp\left(
                 \frac{y^2-x^2}{2\sigma_k^2}-\frac{(y-x)^2}{2\sigma_c^2}
-                \right\}\right].
-      \end{aligned}
+                \right)\right\}
     }
+
   \end{itemize}
 \end{frame}
 
@@ -632,7 +695,7 @@
   \end{center}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束（計算方法）}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 数値シミュレーションの概要（計算方法）}}
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
@@ -654,13 +717,13 @@
   \end{enumerate}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束（実験条件）}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 数値シミュレーションの概要（実験条件）}}
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
     \item $r=K_0=\sigma_k=1$とし、競争の幅$\sigma_c$を変える。
     \item 親の形質を中心とする標準偏差$0.03$のガウス分布に従って、格子点から変異先を選ぶ。
-    \item ここでは集団全体に対して突然変異の間隔を設定する。第1部の一出生あたりの変異確率とは区別する。
+    \item ここでは集団全体に対して突然変異の間隔を設定する。
   \end{itemize}
   \begin{center}
     \renewcommand{\arraystretch}{1.3}
@@ -700,7 +763,8 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.9500_nolog.png}
-    \caption{実験1。枝の位置$x\simeq\pm0.3$は、対称な二型での計算値$\pm0.297$に近い（付録4）。}
+    \caption{実験1}
+  %  枝の位置$x\simeq\pm0.3$は、対称な二型での計算値$\pm0.297$に近い。→ちゃんと計算を確認する
   \end{figure}
 \end{frame}
 
@@ -712,7 +776,7 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.7000_nolog.png}
-    \caption{実験1。$10^6$ステップ後には、$x\simeq\pm0.4$と$x\simeq\pm1.2$に四つの枝が見える。}
+    \caption{実験1}
   \end{figure}
 \end{frame}
 
@@ -723,7 +787,7 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.2500_nolog.png}
-    \caption{実験1。$\sigma_c = 0.25$}
+    \caption{実験1}
   \end{figure}
 \end{frame}
 
@@ -735,7 +799,7 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution1.5000_frequent_mutation_low_limit.png}
-    \caption{実験2。表示下限を最大密度の$10^{-4}$倍に下げると、$0$の周囲に変異型が点在する。}
+    \caption{実験2。表示下限を最大密度の$10^{-4}$倍に下げると、$0$の周囲に変異型が発生し、すぐに絶滅していることが見て取れる。}
   \end{figure}
 \end{frame}
 
@@ -753,7 +817,7 @@
 
 \begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
   \begin{itemize}
-    \item $\sigma_c=0.95<\sigma_k$では、$\sigma_c = 1.5$と違い、突然変異体が消失しないことが確認できた。
+    \item $\sigma_c=0.95<\sigma_k$では$x=0$付近に発生した突然変異体が消失しない。
   \end{itemize}
   \begin{figure}
     \centering
@@ -762,7 +826,7 @@
   \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{まとめ}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-4 まとめ}}
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.8em}
@@ -772,9 +836,10 @@
       \setlength{\itemsep}{0.4em}
       \item $\sigma_c<\sigma_k$ならば、$x^*$は{\color{red}進化的分岐点}となる。共存する近い二型は互いに離れる方向へ進化する。
       \item $\sigma_c>\sigma_k$ならば、$x^*$は\textbf{連続安定戦略（CSS）}となる。
-      \item $\sigma_c=\sigma_k$ならば、任意の$y$で$S(y,0)=0$となる。
+      % \item $\sigma_c=\sigma_k$ならば、任意の$y$で$S(y,0)=0$となる。
     \end{itemize}
-    \item $\sigma_k=1$の数値実験では、$\sigma_c=1.2$で単型に近い状態が続き、$0.95$で二型への分岐、$0.7$でさらにその先の分岐を観察した。
+    \item 数値実験では$\sigma_c>\sigma_k$で形質が$x^*=0$に収束し（進化的に）安定すること、$\sigma_c<\sigma_k$で形質が$x^*=0$に収束したあとに進化的分岐が起きることを確認した。
+    \item $\sigma_c\ll \sigma_k$では$x^*=0$への収束よりも手前で進化的分岐が生じた。
   \end{itemize}
 \end{frame}
 
