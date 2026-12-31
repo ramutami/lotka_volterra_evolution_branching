@@ -254,7 +254,7 @@
       \qquad \Leftrightarrow \dfrac{d}{dx}\left.\bracketnormal{\left.\pdif{S(y,x)}{y}\right|_{y=x}}\right|_{x^*} < 0\\[10pt]
       \qquad \Leftrightarrow \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < \left.\pdiftwice{S(y,x)}{x}\right|_{\substack{y=x^*\\x=x^*}}
     }
-    となる時である。（詳しくはAppendixを参照。（追記予定））
+    となる時である。
   \end{itemize}
 \end{frame}
 
@@ -267,7 +267,7 @@
       \left.\pdiftwice{S(y,x)}{y}\right|_{\substack{y=x^*\\x=x^*}} < \left.\pdiftwice{S(y,x)}{x}\right|_{\substack{y=x^*\\x=x^*}}\;\Leftrightarrow\; \dfrac{d}{dx}\left.\bracketnormal{\left.\pdif{S(y,x)}{y}\right|_{y=x}}\right|_{x^*} < 0
     \end{empheq}
     を満たすとき、$x^*$は\textbf{収束安定（convergence stable）}な進化的特異点であるという。
-    \item $x^*$が収束安定な進化的特異点であれば、$x^*$はCanonical equationによって記述される力学系において局所的に安定な平衡点であり、$x$は$x^*$へと時間と共に近づいてゆく。{\color{red}しかし、Canonical Equationは$\partial S(y,x)\partial y|_{y=x}\neq 0$ の時のみに成立する方程式であることがその導出過程から分かる。}（詳しくはAppendixのCannonical Equationの導出を参照。（追記予定））よって$x^*$が収束安定であったとしても、$x^*$にとどまり続けるとは限らない。
+    \item $x^*$が収束安定な進化的特異点であれば、$x^*$はCanonical equationによって記述される力学系において局所的に安定な平衡点であり、$x$は$x^*$へと時間と共に近づいてゆく。{\color{red}しかし、Canonical Equationは$\partial S(y,x)/\partial y|_{y=x}\neq 0$ の時のみに成立する方程式であることがその導出過程から分かる。}（詳しくはAppendixのCannonical Equationの導出を参照。）よって$x^*$が収束安定であったとしても、$x^*$にとどまり続けるとは限らない。
     \item {\color{red}進化的特異点$x^*$に収束した後$x$がどのように時間発展するかは別途解析する必要がある。}それを行うのが次の\textbf{進化的安定性}の議論である。
   \end{itemize}
 \end{frame}
@@ -359,7 +359,7 @@
     \setlength{\itemsep}{0em}
     \item 進化的特異点$x^*$が進化的分岐点である時、集団の形質は$x^*$に向かって進化するが$x^*$に到達してもそこにとどまることができないことが予言されている。しかし、仮に$y\neq x^*$に形質が変わったとすると、その後再び$x^*$へ向けて形質が収束していくことが$x^*$の収束安定性から予想されるため、進化的分岐点においては常に$x^*$から離れたり近づいたりするように思われる。
     \item しかし、実際にはこのような挙動は観察されない。そうではなく、{\color{red}形質が二方向に分化する進化的分岐が生じる。}
-    \item これを示すために、今$x^*$から少し離れた$x^+,x^-$（$x^-,x^*,x^+$）が侵入に成功し平衡状態に至っている場合を考える。この時突然変異系質$y$の侵入適応度$S(y;x^-,x^+)$は
+    \item これを示すために、今$x^*$から少し離れた$x^+,x^-$（$x^-,x^*,x^+$）が侵入に成功し平衡状態に至っている場合を考える。この時突然変異形質$y$の侵入適応度$S(y;x^-,x^+)$は
     \neqn{
       S(x^-;x^-,x^+) = S(x^+;x^-,x^+) = 0
     }
@@ -506,7 +506,7 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.95\textwidth,height=0.51\textheight,keepaspectratio]{./image/lotka_volterra_2species.png}
-    \caption{２種間競争のイメージ。資源を巡る競争を通じてそれぞれの種は対抗する種の個体数増加を抑制し、その程度は競争係数$\alpha_{ij}$で表される。また、自身の個体数が増加しすると境収容能力を圧迫することにより自身の個体数増加も抑制される。}
+    \caption{２種間競争のイメージ。資源を巡る競争を通じてそれぞれの種は対抗する種の個体数増加を抑制し、その程度は競争係数$\alpha_{ij}$で表される。また、自身の個体数が増加すると境収容能力を圧迫することにより自身の個体数増加も抑制される。}
   \end{figure}
 
 \end{frame}
@@ -768,10 +768,10 @@
   \vs{0.5}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
-    \item $r=K_0=\sigma_k=1$とし、競争の幅$\sigma_c$を変える。
-    \item 親の形質を中心とする標準偏差$0.03$のガウス分布に従って、格子点から変異先を選ぶ。
-    \item ここでは集団全体に対して突然変異の間隔を設定する。
+    \item $r=K_0=\sigma_k=1$とし、競争の幅$\sigma_c$を変える。また、突然変異先の形質の抽選に関わる正規分布の標準偏差を$\sigma_M = 0.03$とする。
+    \item $x_0\neq x^*$の単型集団を初期条件として与え$x^*=0$が収束安定戦略となることを確認する実験（実験１）と、$x_0 = x^*$の単型集団を初期条件として与え進化的分岐をより詳細に解析する実験（実験２）を行う。条件はそれぞれ以下のよう。
   \end{itemize}
+  \vs{1}
   \begin{center}
     \renewcommand{\arraystretch}{1.3}
     \begin{tabular}{lrr}
@@ -779,30 +779,31 @@
       & 実験1 & 実験2\\
       \hline
       初期形質$x_0$ & $\simeq -0.8$ & $0$\\
-      格子点数 & $5\,000$ & $10\,001$\\
-      突然変異を試みる平均間隔$I$ & $1\,000$ & $100$\\
-      計算ステップ数 & $10^6$ & $5\times10^4$\\
+      格子点数 & $5000$ & $10001$\\
+      突然変異を試みる平均間隔$I$ & $1000$ & $100$\\
       \hline
     \end{tabular}
   \end{center}
+  \vs{1}
   \begin{itemize}
-    \item 乱数の種を42に固定した。図の横軸「世代」は計算ステップを、色は各時刻の最大密度に対する比$n_i/\max_j n_j$を表す。
+    \item それぞれの実験で、$\sigma_c/\sigma_k$をさまざまに変更し条件の違いによる進化的特異点の安定性の違いを観察する。
   \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-1 進化的特異点への収束}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的特異点への収束（実験１）}}
   \begin{itemize}
-    \item $\sigma_c=1.2>\sigma_k$のとき、最も個体数の多い形質は
-    $-0.8$付近から$x^*=0$に近づき、その後も$0$付近にとどまった。
+    \item $x_0\neq x^*$の単型集団を初期条件に与え、進化的特異点への収束を確認する。
+    \item $\sigma_c=1.2>\sigma_k$のとき、形質は
+    $-0.8$付近から$x^*=0$に近づき、その後も$x^*$付近にとどまった。
   \end{itemize}
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution1.2000_nolog.png}
-    \caption{実験1。密度が各時刻の最大値の$10\%$以上の形質を示す。}
+    \caption{実験1。（最大密度をもつ形質の$10\%$以上の個体数密度を持つ形質のみ表示している。}
   \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐（実験１）}}
   \begin{itemize}
     \item $\sigma_c=0.95<\sigma_k$のとき、集団は$x^*=0$に近づいた後、
     正と負の方向に分かれ、二つの形質の差が広がった。
@@ -810,12 +811,12 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.9500_nolog.png}
-    \caption{実験1}
+    \caption{実験1。$\sigma_c/\sigma_k = 0.95 < 1$となる場合。}
   %  枝の位置$x\simeq\pm0.3$は、対称な二型での計算値$\pm0.297$に近い。→ちゃんと計算を確認する
   \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐（実験１）}}
   \begin{itemize}
     \item 競争の幅をさらに狭めて$\sigma_c=0.7$とすると、
     最初の分岐で生じた二つの集団が、それぞれ再び分岐した。
@@ -823,30 +824,40 @@
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.7000_nolog.png}
-    \caption{実験1}
+    \caption{実験1。$\sigma_c/\sigma_k = 0.7$の場合。}
   \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 進化的分岐（実験１）}}
   \begin{itemize}
-    \item $\sigma_c=0.25$とすると激しい分岐が見られた
+    \item $\sigma_c=0.25$とすると進化的特異点に収束するよりも早く分岐が発生し、その後激しい分岐が見られた。
   \end{itemize}
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.2500_nolog.png}
-    \caption{実験1}
+    \caption{実験1。$\sigma_c/\sigma_k = 0.25$の場合。}
   \end{figure}
 \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-2 実験１まとめ}}
+  \vs{0.5}
   \begin{itemize}
-    \item $x_0=0$から出発し、低密度の変異型まで表示する。
-    $\sigma_c=1.5>\sigma_k$では、$x=0$の集団が優占し続けた。
+    \item $x^* = 0$が収束安定な進化的特異点となっていること（進化によって形質が$x^*$に収束すること）が確認できた。
+    \item $x^*$に達したのちの挙動は$\sigma_c$と$\sigma_k$の大小によって変化し、$\sigma_c > \sigma_k$となるときは$x^*$が進化的安定になること、$\sigma_c < \sigma_k$ の時は$x^*$が進化的分岐点となることが確認できた。
+    \item $\sigma_c \ll \sigma_k$の時は、$x^*$で分岐が生じた後さらに分岐が生じた。（これは解析的には予言できていなかった振る舞いである。）
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動（実験２）}}
+  \begin{itemize}
+    \item $x_0=x^*$の単型集団を初期条件に与え、進化的特異点近傍での挙動を確認する。（より低密度の形質も含めて表示する。）
+    \item $\sigma_c=1.5>\sigma_k$では、$x=0$の集団が優占し続けた。ただし、$x^*$の近傍に変異型が発生しすぐに絶滅していることが見て取れる。
   \end{itemize}
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution1.5000_frequent_mutation_low_limit.png}
-    \caption{実験2。表示下限を最大密度の$10^{-4}$倍に下げると、$0$の周囲に変異型が発生し、すぐに絶滅していることが見て取れる。}
+    \caption{実験2。$\sigma_c/\sigma_k = 1.5$の場合。}
   \end{figure}
 \end{frame}
 
@@ -862,14 +873,14 @@
 %   \end{figure}
 % \end{frame}
 
-\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動}}
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{3-3 進化的特異点近傍での挙動（実験２）}}
   \begin{itemize}
-    \item $\sigma_c=0.95<\sigma_k$では$x=0$付近に発生した突然変異体が消失しない。
+    \item $\sigma_c=0.95<\sigma_k$では$x=0$付近に発生した突然変異体が消失せず、やがて進化的分岐につながっていることがわかる。また、実際には２形質以上の突然変異形質が侵入して分岐が生じていることがわかる。
   \end{itemize}
   \begin{figure}
     \centering
     \includegraphics[width=0.91\textwidth]{./image/evolution0.9500_frequent_mutation_low_limit.png}
-    \caption{実験2。各時刻の最大密度の$10^{-4}$倍以上の形質を表示した。}
+    \caption{実験2。$\sigma_c/\sigma_k = 0.95$の場合。}
   \end{figure}
 \end{frame}
 
@@ -881,9 +892,8 @@
     \item $x^*$に近づいた後の進化は、競争の幅$\sigma_c$と環境収容力の幅$\sigma_k$の大小関係によって変わる。
     \begin{itemize}
       \setlength{\itemsep}{0.4em}
-      \item $\sigma_c<\sigma_k$ならば、$x^*$は{\color{red}進化的分岐点}となる。共存する近い二型は互いに離れる方向へ進化する。
-      \item $\sigma_c>\sigma_k$ならば、$x^*$は\textbf{連続安定戦略（CSS）}となる。
-      % \item $\sigma_c=\sigma_k$ならば、任意の$y$で$S(y,0)=0$となる。
+      \item $\sigma_c<\sigma_k$ならば$x^*$は{\color{red}進化的分岐点}となる。
+      \item $\sigma_c>\sigma_k$ならば$x^*$は{\color{red}連続安定戦略（CSS）}となる。
     \end{itemize}
     \item 数値実験では$\sigma_c>\sigma_k$で形質が$x^*=0$に収束し（進化的に）安定すること、$\sigma_c<\sigma_k$で形質が$x^*=0$に収束したあとに進化的分岐が起きることを確認した。
     \item $\sigma_c\ll \sigma_k$では$x^*=0$への収束よりも手前で進化的分岐が生じた。
@@ -1081,6 +1091,38 @@
 
 \end{frame}
 
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2. その他の実験結果}}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution1.0000_nolog.png}
+    \caption{実験1。$\sigma_c/\sigma_k = 1.0$の場合。これは連続安定戦略と進化的分岐点の境界となる条件であるが、この場合は進化的分岐が発生していないことがわかる。（ただし実験２（次々ページ参照）の結果を見ると、必ずしも変異体が侵入できていないわけではないことがわかる。）}
+  \end{figure}
+
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2. その他の実験結果}}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution0.2500.png}
+    \caption{実験1。$\sigma_c/\sigma_k = 0.25$の場合かつ、世代数（横軸）を対数表示している。対数表示することでなんとなくより進化系統樹っぽくなっている気がしている。}
+  \end{figure}
+
+
+\end{frame}
+
+\begin{frame}[t]{\makebox[0.93\paperwidth][l]{2. その他の実験結果}}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.91\textwidth]{./image/evolution1.0000_frequent_mutation_low_limit.png}
+    \caption{実験2。$\sigma_c/\sigma_k = 1.0$の場合。連続安定戦略と進化的分岐点の境界となるこの条件では侵入した形質は絶滅しないが進化的分岐も発生しないことが見て取れる。}
+  \end{figure}
+
+
+\end{frame}
 
 
 
